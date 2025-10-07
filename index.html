@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arinya | When Design Meets Desire</title>
+
+  <!-- SEO -->
+  <meta name="description" content="Arinya — Elegant jewelry for women. Discover our collection of earrings, necklaces, and bracelets where design meets desire.">
+  <meta name="keywords" content="Arinya, jewelry, earrings, necklaces, bracelets, ladies fashion, online jewelry store, India">
+
+  <!-- Favicon -->
+  <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/7648/7648027.png" type="image/png">
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/a2b5d4f6b1.js" crossorigin="anonymous"></script>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo" aria-label="Arinya logo">Arinya</div>
+    <nav aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#shop">Shop</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="cart" role="button" aria-label="Shopping cart">
+      <i class="fa fa-shopping-bag" aria-hidden="true"></i>
+      <span id="cart-count" aria-live="polite">0</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="hero" aria-label="Hero section">
+      <div class="hero-content">
+        <h1>When Design Meets Desire</h1>
+        <p>Discover Arinya’s elegant collection of earrings, necklaces, and bracelets – designed to make every moment shine.</p>
+        <a href="#shop" class="btn" aria-label="Explore our jewelry collection">Shop Now</a>
+      </div>
+    </section>
+
+    <!-- Shop Section -->
+    <section id="shop" class="shop" aria-label="Product collection">
+      <h2>Our Collection</h2>
+      <div class="product-grid">
+
+        <!-- Product 1 -->
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1617038256119-5ff9cbd71b97?w=800&auto=format&fit=crop" alt="Aurora Petal Earrings" loading="lazy">
+          <h3>Aurora Petal Earrings</h3>
+          <p>₹120</p>
+          <button class="btn add-to-cart" aria-label="Add Aurora Petal Earrings to cart">Add to Cart</button>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1622434641400-7a1c2f83d3a7?w=800&auto=format&fit=crop" alt="Velora Charm Bracelet" loading="lazy">
+          <h3>Velora Charm Bracelet</h3>
+          <p>₹150</p>
+          <button class="btn add-to-cart" aria-label="Add Velora Charm Bracelet to cart">Add to Cart</button>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1603808033192-082d6919d3cf?w=800&auto=format&fit=crop" alt="Celestia Gold Necklace" loading="lazy">
+          <h3>Celestia Gold Necklace</h3>
+          <p>₹176</p>
+          <button class="btn add-to-cart" aria-label="Add Celestia Gold Necklace to cart">Add to Cart</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about" aria-label="About Arinya">
+      <h2>About Arinya</h2>
+      <p>
+        Arinya is a contemporary jewelry brand where artistry meets allure.  
+        Each piece is thoughtfully crafted to enhance your natural beauty with modern elegance and timeless charm.
+      </p>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact" aria-label="Contact form">
+      <h2>Contact Us</h2>
+      <p>Have a question or custom request? We’d love to hear from you.</p>
+      <form aria-label="Contact form">
+        <input type="text" placeholder="Your Name" name="name" required aria-label="Your name">
+        <input type="email" placeholder="Your Email" name="email" required aria-label="Your email">
+        <textarea placeholder="Your Message" name="message" required aria-label="Your message"></textarea>
+        <button type="submit" class="btn" aria-label="Send message">Send Message</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- Popup Notification -->
+  <div id="popup" role="status" aria-live="polite">Added to cart!</div>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Arinya. All rights reserved. | Designed with ♥</p>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    const cartCount = document.getElementById('cart-count');
+    const addButtons = document.querySelectorAll('.add-to-cart');
+    const popup = document.getElementById('popup');
+    const hero = document.querySelector('.hero-content');
+    let count = 0;
+
+    // Add to Cart
+    addButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        count++;
+        cartCount.textContent = count;
+        popup.classList.add('show');
+        setTimeout(() => popup.classList.remove('show'), 1500);
+      });
+    });
+
+    // Parallax Scroll for Hero Text
+    window.addEventListener('scroll', () => {
+      const scroll = window.scrollY;
+      hero.style.transform = `translateY(${scroll * 0.3}px)`;
+    });
+  </script>
+
+</body>
+</html>

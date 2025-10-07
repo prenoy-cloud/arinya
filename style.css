@@ -1,0 +1,332 @@
+/* === Global === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  color: #333;
+  background: #fffafc;
+  overflow-x: hidden;
+}
+
+/* === Header === */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 60px;
+  background: #ffeef5;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: #d63384;
+}
+
+nav {
+  display: flex;
+  gap: 20px;
+}
+
+nav a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+nav a:hover {
+  color: #d63384;
+}
+
+.cart {
+  position: relative;
+  cursor: pointer;
+}
+
+.cart i {
+  font-size: 1.3rem;
+  color: #d63384;
+}
+
+#cart-count {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  background: #d63384;
+  color: white;
+  border-radius: 50%;
+  padding: 2px 6px;
+  font-size: 0.8rem;
+}
+
+/* === Hero === */
+.hero {
+  height: 90vh;
+  background: linear-gradient(to right, #ffe6f2, #fff5f8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+  padding: 0 20px;
+}
+
+.hero-content {
+  transform: translateY(0);
+  transition: transform 0.2s ease-out;
+  max-width: 700px;
+}
+
+.hero h1 {
+  font-size: 2.8rem;
+  color: #d63384;
+}
+
+.hero p {
+  margin: 15px 0;
+  color: #555;
+  font-size: 1.1rem;
+}
+
+.btn {
+  background: #d63384;
+  color: #fff;
+  padding: 10px 25px;
+  border: none;
+  border-radius: 25px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px rgba(214,51,132,0.3);
+}
+
+.btn:hover {
+  background: #fff;
+  color: #d63384;
+  box-shadow: 0 0 20px rgba(214,51,132,0.5);
+  transform: translateY(-2px);
+}
+
+/* === Shop === */
+.shop {
+  padding: 80px 60px;
+  text-align: center;
+}
+
+.shop h2 {
+  color: #d63384;
+  margin-bottom: 40px;
+  font-size: 2rem;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+}
+
+.product-card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+
+.product-card:hover {
+  transform: rotateY(8deg) rotateX(4deg) scale(1.03);
+  box-shadow: 0 15px 30px rgba(214,51,132,0.2);
+}
+
+.product-card img {
+  width: 100%;
+  border-radius: 15px;
+}
+
+.product-card h3 {
+  margin: 15px 0 8px;
+  color: #333;
+}
+
+.product-card p {
+  color: #d63384;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+/* === About & Contact === */
+.about, .contact {
+  padding: 80px 60px;
+  text-align: center;
+}
+
+.about h2, .contact h2 {
+  color: #d63384;
+  margin-bottom: 20px;
+}
+
+.about p, .contact p {
+  max-width: 700px;
+  margin: 0 auto 30px;
+  color: #555;
+  line-height: 1.6;
+}
+
+/* === Contact Form === */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+input, textarea {
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-family: inherit;
+}
+
+textarea {
+  resize: none;
+  height: 100px;
+}
+
+/* === Popup === */
+#popup {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: #d63384;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 25px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.4s ease;
+  font-size: 0.9rem;
+  z-index: 999;
+}
+
+#popup.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* === Footer === */
+footer {
+  background: #ffeef5;
+  padding: 20px;
+  text-align: center;
+  color: #333;
+  font-size: 0.9rem;
+}
+
+/* === Responsive Design === */
+
+/* Tablets */
+@media (max-width: 1024px) {
+  header {
+    padding: 20px 30px;
+  }
+
+  .shop, .about, .contact {
+    padding: 60px 30px;
+  }
+
+  .hero h1 {
+    font-size: 2.4rem;
+  }
+
+  .hero p {
+    font-size: 1rem;
+  }
+}
+
+/* Mobile Phones */
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 20px;
+  }
+
+  nav {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .hero {
+    height: 80vh;
+    padding: 0 15px;
+  }
+
+  .hero h1 {
+    font-size: 2.2rem;
+  }
+
+  .hero p {
+    font-size: 1rem;
+  }
+
+  .shop, .about, .contact {
+    padding: 50px 20px;
+  }
+
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .btn {
+    width: 100%;
+  }
+
+  form {
+    width: 100%;
+  }
+}
+
+/* Small Phones */
+@media (max-width: 480px) {
+  .logo {
+    font-size: 1.5rem;
+  }
+
+  nav a {
+    font-size: 0.9rem;
+  }
+
+  .hero h1 {
+    font-size: 1.8rem;
+  }
+
+  .hero p {
+    font-size: 0.95rem;
+  }
+
+  .product-card {
+    padding: 15px;
+  }
+
+  .about h2, .contact h2 {
+    font-size: 1.4rem;
+  }
+
+  footer {
+    font-size: 0.8rem;
+  }
+}
